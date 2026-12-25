@@ -2,6 +2,36 @@
 
 `hexwish` v0.1 is an offline EVM vanity-address generator. It creates every candidate with the OS CSPRNG through go-ethereum, matches lowercase address hex, and writes only password-encrypted Web3 V3 keystores.
 
+## Download and verify v0.1.1
+
+From the [v0.1.1 release](https://github.com/otrumb/hexwish/releases/tag/v0.1.1), download `SHA256SUMS` and the archive you need into the same directory:
+
+| Use | Release asset |
+| --- | --- |
+| Windows (x86-64) | `hexwish-windows-amd64.zip` |
+| Linux (x86-64) | `hexwish-linux-amd64.tar.gz` |
+| Source for rebuilding and relinking | `hexwish-source-v0.1.1.tar.gz` (see [RELINKING.md](RELINKING.md)) |
+
+Use the named source release asset, not GitHub's automatically generated “Source code” archives, which are not listed in `SHA256SUMS`. Verify the archive before extracting it. If the checksum is missing or does not match, do not use the archive.
+
+Windows PowerShell, from the download directory. For the source archive, set `$archive` to `hexwish-source-v0.1.1.tar.gz` instead.
+
+```powershell
+$archive = 'hexwish-windows-amd64.zip'
+$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive -ErrorAction Stop).Hash
+$pattern = '^[0-9a-f]{64}  ' + [regex]::Escape($archive) + '$'
+$entry = Get-Content -LiteralPath 'SHA256SUMS' | Where-Object { $_ -match $pattern }
+if (-not $entry -or $actual -ne ($entry -split '\s+')[0]) { throw 'Missing or mismatched SHA-256 checksum' }
+```
+
+Linux, from the download directory:
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+Confirm the archive you downloaded is reported as `OK`.
+
 ## Build
 
 Use Go 1.25.14 with `GOTOOLCHAIN=local` and `CGO_ENABLED=0`:
