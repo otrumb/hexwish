@@ -32,7 +32,29 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 Confirm the archive you downloaded is reported as `OK`.
 
-## Build
+## Run a prebuilt binary
+
+After verifying the binary archive, extract it into a new directory. Run these commands from the download directory; no Go installation or `PATH` change is needed.
+
+Windows PowerShell:
+
+```powershell
+if (Test-Path -LiteralPath '.\hexwish-v0.1.1-windows-amd64') { throw 'Choose a new extraction directory' }
+Expand-Archive -LiteralPath 'hexwish-windows-amd64.zip' -DestinationPath 'hexwish-v0.1.1-windows-amd64' -ErrorAction Stop
+.\hexwish-v0.1.1-windows-amd64\hexwish.exe --help
+```
+
+Linux:
+
+```sh
+mkdir hexwish-v0.1.1-linux-amd64 &&
+  tar -xzf hexwish-linux-amd64.tar.gz -C hexwish-v0.1.1-linux-amd64 &&
+  ./hexwish-v0.1.1-linux-amd64/hexwish --help
+```
+
+## Build from source
+
+Skip this section if you downloaded a prebuilt binary. For the source release asset, follow [RELINKING.md](RELINKING.md).
 
 Use Go 1.25.14 with `GOTOOLCHAIN=local` and `CGO_ENABLED=0`:
 
@@ -42,7 +64,11 @@ go vet ./...
 go build -trimpath -o hexwish ./
 ```
 
+On Windows, use `go build -trimpath -o hexwish.exe ./` for the build step.
+
 ## Use
+
+In the examples below, replace `hexwish` with the executable path from the prebuilt steps, or use `./hexwish` (Linux) or `.\hexwish.exe` (Windows PowerShell) from your source build directory.
 
 ```text
 hexwish estimate --prefix dead --suffix beef --rate 30000
