@@ -5,7 +5,7 @@ the exact Go module source ZIPs linked into the distributed binary. It is
 provided so recipients can inspect, modify, rebuild, and relink the application
 with a modified compatible library.
 
-Use Go 1.25.14, set `GOTOOLCHAIN=local` and `CGO_ENABLED=0`, extract the module
+Use Go 1.27.5, set `GOTOOLCHAIN=local` and `CGO_ENABLED=0`, extract the module
 ZIPs into a local module proxy or module cache, then adjust `go.mod` with a
 `replace` directive that points to the modified module source. Run:
 
