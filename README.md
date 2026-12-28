@@ -2,19 +2,19 @@
 
 `hexwish` v0.1 is an offline EVM vanity-address generator. It creates every candidate with the OS CSPRNG through go-ethereum, matches lowercase address hex, and writes only password-encrypted Web3 V3 keystores.
 
-## Download and verify v0.1.1
+## Download and verify v0.1.2
 
-From the [v0.1.1 release](https://github.com/otrumb/hexwish/releases/tag/v0.1.1), download `SHA256SUMS` and the archive you need into the same directory:
+From the [v0.1.2 release](https://github.com/otrumb/hexwish/releases/tag/v0.1.2), download `SHA256SUMS` and the archive you need into the same directory:
 
 | Use | Release asset |
 | --- | --- |
 | Windows (x86-64) | `hexwish-windows-amd64.zip` |
 | Linux (x86-64) | `hexwish-linux-amd64.tar.gz` |
-| Source for rebuilding and relinking | `hexwish-source-v0.1.1.tar.gz` (see [RELINKING.md](RELINKING.md)) |
+| Source for rebuilding and relinking | `hexwish-source-v0.1.2.tar.gz` (see [RELINKING.md](RELINKING.md)) |
 
 Use the named source release asset, not GitHub's automatically generated “Source code” archives, which are not listed in `SHA256SUMS`. Verify the archive before extracting it. If the checksum is missing or does not match, do not use the archive.
 
-Windows PowerShell, from the download directory. For the source archive, set `$archive` to `hexwish-source-v0.1.1.tar.gz` instead.
+Windows PowerShell, from the download directory. For the source archive, set `$archive` to `hexwish-source-v0.1.2.tar.gz` instead.
 
 ```powershell
 $archive = 'hexwish-windows-amd64.zip'
@@ -39,17 +39,17 @@ After verifying the binary archive, extract it into a new directory. Run these c
 Windows PowerShell:
 
 ```powershell
-if (Test-Path -LiteralPath '.\hexwish-v0.1.1-windows-amd64') { throw 'Choose a new extraction directory' }
-Expand-Archive -LiteralPath 'hexwish-windows-amd64.zip' -DestinationPath 'hexwish-v0.1.1-windows-amd64' -ErrorAction Stop
-.\hexwish-v0.1.1-windows-amd64\hexwish.exe --help
+if (Test-Path -LiteralPath '.\hexwish-v0.1.2-windows-amd64') { throw 'Choose a new extraction directory' }
+Expand-Archive -LiteralPath 'hexwish-windows-amd64.zip' -DestinationPath 'hexwish-v0.1.2-windows-amd64' -ErrorAction Stop
+.\hexwish-v0.1.2-windows-amd64\hexwish.exe --help
 ```
 
 Linux:
 
 ```sh
-mkdir hexwish-v0.1.1-linux-amd64 &&
-  tar -xzf hexwish-linux-amd64.tar.gz -C hexwish-v0.1.1-linux-amd64 &&
-  ./hexwish-v0.1.1-linux-amd64/hexwish --help
+mkdir hexwish-v0.1.2-linux-amd64 &&
+  tar -xzf hexwish-linux-amd64.tar.gz -C hexwish-v0.1.2-linux-amd64 &&
+  ./hexwish-v0.1.2-linux-amd64/hexwish --help
 ```
 
 ## Build from source
