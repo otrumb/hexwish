@@ -56,7 +56,7 @@ mkdir hexwish-v0.1.1-linux-amd64 &&
 
 Skip this section if you downloaded a prebuilt binary. For the source release asset, follow [RELINKING.md](RELINKING.md).
 
-Use Go 1.25.14 with `GOTOOLCHAIN=local` and `CGO_ENABLED=0`:
+Use Go 1.27.5 with `GOTOOLCHAIN=local` and `CGO_ENABLED=0`:
 
 ```text
 go test -shuffle=on -count=1 ./...
