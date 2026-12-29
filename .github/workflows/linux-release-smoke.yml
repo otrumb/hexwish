@@ -1,0 +1,32 @@
+name: v0.1.2 Linux release smoke
+on:
+  pull_request:
+    branches: [main]
+    paths: [.github/workflows/linux-release-smoke.yml]
+permissions: {}
+jobs:
+  linux-amd64:
+    if: >-
+      github.event.pull_request.head.repo.full_name == 'otrumb/hexwish' &&
+      github.head_ref == 'ci/v0.1.2-linux-smoke'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify and smoke-test the public Linux AMD64 binary
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          cd "$(mktemp -d "${RUNNER_TEMP}/hexwish-smoke.XXXXXXXX")"
+          archive=hexwish-linux-amd64.tar.gz
+          curl --disable --fail --silent --show-error --location \
+            --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 60 \
+            --output "$archive" \
+            'https://github.com/otrumb/hexwish/releases/download/v0.1.2/hexwish-linux-amd64.tar.gz'
+          printf '%s  %s\n' b5d1d73c639d3acdb1e08ae51898dfbf9329063c6323ecabb5bbae7a91096ebc "$archive" |
+            sha256sum --check --strict
+          tar -xOzf "$archive" -- hexwish > hexwish
+          chmod u+x hexwish
+          ./hexwish --help
+          ./hexwish version > version.txt
+          printf 'hexwish 0.1.2\n' | cmp - version.txt
+          cat version.txt
